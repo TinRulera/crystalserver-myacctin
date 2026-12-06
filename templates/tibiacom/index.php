@@ -102,7 +102,7 @@ function getTotalPlayersOnline()
         }
 
         function InitializePage() {
-            LoadLoginBox();
+            // Account links are rendered directly by PHP.
             LoadMenu();
         }
 
@@ -143,7 +143,7 @@ function getTotalPlayersOnline()
             if (activeItem) activeItem.style.color = "white";
             var activeIcon = document.getElementById("ActiveSubmenuItemIcon_" + activeSubmenuItem);
             if (activeIcon) activeIcon.style.visibility = "visible";
-            menus = localStorage.getItem('menus') || '';
+            try { menus = localStorage.getItem('menus') || ''; } catch (e) { menus = ''; }
             if (menus.lastIndexOf("&") === -1) {
                 menus = "news=1&account=0&community=0&library=0&forum=0<?php if ($config['gifts_system']) echo '&shops=0'; ?>&charactertrade=0&";
             }
@@ -172,6 +172,7 @@ function getTotalPlayersOnline()
         // hide or show the corresponding submenus
         function InitializeMenu() {
             for (menuItemName in menu[0]) {
+                if (!document.getElementById(menuItemName + "_Submenu")) continue;
                 if (menu[0][menuItemName] == "0") {
                     document.getElementById(menuItemName + "_Submenu").style.visibility = "hidden";
                     document.getElementById(menuItemName + "_Submenu").style.display = "none";
@@ -334,81 +335,17 @@ function getTotalPlayersOnline()
         <header class="tr-masthead"><a href="<?= getLink('news'); ?>">TINRULERA</a><p>Your adventure begins here.</p></header>
         <div id="ContentRow">
             <div id="MenuColumn">
-                <div id="LeftArtwork">
-                    <img id="TibiaLogoArtworkTop"
-                         src="<?= $template_path; ?>/images/header/<?= $config['logo_image']; ?>"
-                         onClick="window.location = '<?= getLink('news') ?>';" alt="logoartwork"/>
-                    <img id="LogoLink" src="<?= $template_path; ?>/images/header/tibia-logo-artwork-string.gif"
-                         onClick="window.location = 'mailto:<?= $config['mail_address']; ?>';" alt="logoartwork"/>
-                </div>
-
-                <div id="Loginbox">
-                    <div id="LoginTop"
-                         style="background-image:url(<?= $template_path; ?>/images/general/box-top.gif)"></div>
-                    <div id="BorderLeft" class="LoginBorder"
-                         style="background-image:url(<?= $template_path; ?>/images/general/chain.gif)"></div>
-
-
-                    <div id="LoginButtonContainer"
-                         style="background-image:url(<?= $template_path; ?>/images/loginbox/loginbox-textfield-background.gif)">
-                        <div id="LoginButton"
-                             style="background-image:url(<?= $template_path; ?>/images/global/buttons/mediumbutton.gif)">
-                            <div onClick="LoginButtonAction();" onMouseOver="MouseOverBigButton('LoginButtonOver');"
-                                 onMouseOut="MouseOutBigButton('LoginButtonOver');">
-                                <div id="LoginButtonOver" class="Button"
-                                     style="background-image:url(<?= $template_path; ?>/images/global/buttons/mediumbutton-over.gif); visibility: hidden;"></div>
-                                <div id="ButtonText" <?= !$logged ? "style='background-image:url(\"$template_path/images/global/buttons/mediumbutton_login.png\")'" : '' ?>></div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div style="clear:both"></div>
-
-                    <div class="Loginstatus"
-                         style="background-image:url(<?= $template_path; ?>/images/loginbox/loginbox-textfield-background.gif)">
-                        <div id="LoginstatusText_2" onClick="LoginstatusTextAction(this);"
-                             onMouseOver="MouseOverLoginBoxText(this);" onMouseOut="MouseOutLoginBoxText(this);">
-                            <div id="LoginstatusText_2_1" class="LoginstatusText"
-                                 style="background-image:url(<?= $template_path; ?>/images/loginbox/loginbox-font-create-account.gif)"></div>
-                            <div id="LoginstatusText_2_2" class="LoginstatusText"
-                                 style="background-image:url(<?= $template_path; ?>/images/loginbox/loginbox-font-create-account-over.gif)"></div>
-                        </div>
-                    </div>
-
-                    <div id="BorderRight" class="LoginBorder"
-                         style="background-image:url(<?= $template_path; ?>/images/general/chain.gif)"></div>
-                    <div id="LoginBottom" class="Loginstatus"
-                         style="background-image:url(<?= $template_path; ?>/images/general/box-bottom.gif)"></div>
-                </div>
-
-                <div class="SmallMenuBox" id="DownloadBox">
-                    <div class="SmallBoxTop"
-                         style="background-image:url(<?= $template_path; ?>/images/global/general/box-top.gif)"></div>
-                    <div class="SmallBoxBorder"
-                         style="background-image:url(<?= $template_path; ?>/images/global/general/chain.gif);"></div>
-                    <div class="SmallBoxButtonContainer"
-                         style="background-image:url(<?= $template_path; ?>/images/global/loginbox/loginbox-textfield-background.gif)">
-                        <a href="?subtopic=downloadclient&step=downloadagreement">
-                            <div id="PlayNowContainer">
-                                <div class="MediumButtonBackground"
-                                     style="background-image:url(<?= $template_path; ?>/images/global/buttons/mediumbutton.gif)"
-                                     onmouseover="MouseOverBigButton('DownloadButtonOver');"
-                                     onmouseout="MouseOutBigButton('DownloadButtonOver');">
-                                    <div id="DownloadButtonOver" class="MediumButtonOver"
-                                         style="background-image: url(<?= $template_path; ?>/images/global/buttons/mediumbutton-over.gif); visibility: hidden;"></div>
-                                    <input class="MediumButtonText" type="image" name="Download" alt="Download"
-                                           src="<?= $template_path; ?>/images/global/buttons/mediumbutton_download.png">
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="SmallBoxBorder BorderRight"
-                         style="background-image:url(<?= $template_path; ?>/images/global/general/chain.gif);"></div>
-                    <div class="Loginstatus SmallBoxBottom"
-                         style="background-image:url(<?= $template_path; ?>/images/global/general/box-bottom.gif);"></div>
-                </div>
-
+                <section class="tr-side-panel">
+                    <h2>Player Account</h2>
+                    <a class="tr-action" href="<?= getLink('account/manage'); ?>"><?= $logged ? 'My Account' : 'Log In'; ?></a>
+                    <?php if (!$logged): ?>
+                    <a class="tr-side-link" href="<?= getLink('account/create'); ?>">Create Account</a>
+                    <a class="tr-side-link" href="<?= getLink('account/lost'); ?>">Forgot Password?</a>
+                    <?php else: ?>
+                    <a class="tr-side-link" href="<?= getLink('account/logout'); ?>">Log Out</a>
+                    <?php endif; ?>
+                </section>
+                <a class="tr-action tr-download" href="<?= getLink('downloadclient'); ?>">Download Client</a>
                 <div id='Menu'>
                     <div id='MenuTop'
                          style='background-image:url(<?= $template_path; ?>/images/general/box-top.gif);'></div>
@@ -733,12 +670,13 @@ function getTotalPlayersOnline()
                 $bossaddons = $bossquery["lookaddons"];
                 $bossmount = $bossquery["lookmount"];
                 ?>
-                <div id="RightArtwork">
+                <div id="RightArtwork" class="tr-boosts"><section class="tr-side-panel"><h2>Boosted Creature</h2>
                     <img id="Creature"
                          src="<?= $config['outfit_images_url'] ?>?id=<?= $creaturetype; ?>&addons=<?= $creatureaddons; ?>&head=<?= $creaturehead; ?>&body=<?= $creaturebody; ?>&legs=<?= $creaturelegs; ?>&feet=<?= $creaturefeet; ?>&mount=<?= $creaturemount; ?>"
                          alt="Creature of the Day"
                          title="Today's boosted creature: <?= ucwords(strtolower(trim($creaturename))); ?>">
 
+                    <p><?= htmlspecialchars(ucwords(strtolower((string)$creaturename)), ENT_QUOTES, 'UTF-8'); ?></p></section><section class="tr-side-panel"><h2>Boosted Boss</h2>
                     <?php if ($bosstypeEx != 0): ?>
                         <img id="Boss" src="<?= $config['item_images_url'] ?><?= $bosstypeEx; ?>.gif"
                              alt="Boss of the Day"
@@ -750,8 +688,8 @@ function getTotalPlayersOnline()
                              title="Today's boosted boss: <?= ucwords(strtolower(trim($bossname))); ?>">
                     <?php endif; ?>
 
-                    <img id="PedestalAndOnline" src="<?= $template_path; ?>/images/header/pedestal.gif"
-                         alt="Monster Pedestal and Players Online Box"/>
+                    <p><?= htmlspecialchars(ucwords(strtolower((string)$bossname)), ENT_QUOTES, 'UTF-8'); ?></p></section>
+                    <section class="tr-side-panel"><h2>Server Status</h2><p><?= htmlspecialchars(getTotalPlayersOnline(), ENT_QUOTES, 'UTF-8'); ?></p></section>
                 </div>
 
                 <div id="Themeboxes">
