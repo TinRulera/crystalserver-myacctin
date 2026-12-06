@@ -1,0 +1,39 @@
+/* TinRulera medieval theme — shared public template */
+:root{--tr-bg:#191321;--tr-panel:#241b30;--tr-alt:#352543;--tr-gold:#e8c77d;--tr-border:#b59450;--tr-text:#e8dfce;--tr-muted:#c8b7d8;--tr-gradient:linear-gradient(135deg,#251331,#48265c,#251331)}
+body.tinrulera-theme{background-color:var(--tr-bg);color:var(--tr-text);font-family:Georgia,serif}
+.tinrulera-theme #Bodycontainer{max-width:1440px}
+.tr-masthead{margin:0 15px 20px;padding:24px 12px;text-align:center;background:var(--tr-gradient);border:1px solid var(--tr-border);border-radius:8px;box-shadow:0 6px 24px #0009}
+.tr-masthead a{color:var(--tr-gold)!important;font: bold clamp(24px,4vw,42px) Georgia,serif;letter-spacing:4px;text-decoration:none}
+.tr-masthead p{color:var(--tr-muted);margin:8px 0 0;font:italic 15px Georgia,serif}
+.tinrulera-theme .Content .Box,.tinrulera-theme #Menu,.tinrulera-theme #Loginbox,.tinrulera-theme .SmallMenuBox,.tinrulera-theme #Themeboxes .Themebox{background:var(--tr-bg);border:1px solid var(--tr-border);border-radius:7px;box-shadow:0 5px 18px #0008;color:var(--tr-text)}
+.tinrulera-theme .Content .BoxContent{background:var(--tr-bg)!important;color:var(--tr-text);padding:18px;font:14px/1.6 Georgia,serif;overflow-x:auto}
+.tinrulera-theme .Content .BoxContent td,.tinrulera-theme .Content .BoxContent th{color:var(--tr-text);font-family:Arial,sans-serif}
+.tinrulera-theme .Content .BoxContent h1,.tinrulera-theme .Content .BoxContent h2,.tinrulera-theme .Content .BoxContent h3{color:var(--tr-gold);font-family:Georgia,serif}
+.tinrulera-theme .Content .BoxContent a,.tinrulera-theme #Footer a{color:var(--tr-gold)}
+.tinrulera-theme .Content .BoxContent a:hover{color:#fff1bc}
+.tinrulera-theme .BorderTitleText,.tinrulera-theme .MenuButton,.tinrulera-theme .CaptionInnerContainer,.tinrulera-theme .CaptionContainer,.tinrulera-theme .Themebox .ThemeboxHeader{background:var(--tr-gradient)!important}
+.tinrulera-theme .Content .BorderTitleText{height:38px;border-bottom:1px solid var(--tr-border)}
+.tr-page-title{position:absolute;top:7px;left:14px;margin:0;color:var(--tr-gold);font:bold 20px/24px Georgia,serif;pointer-events:none}
+.tinrulera-theme .Content .Border_1{background:var(--tr-border)!important;height:1px}
+.tinrulera-theme .Content .Border_2,.tinrulera-theme .Content .Border_3{background:none!important;border:0}
+.tinrulera-theme .Content :is(.Corner-tl,.Corner-tr,.Corner-bl,.Corner-br){display:none}
+.tinrulera-theme .MenuButton{border-bottom:1px solid var(--tr-border);border-radius:4px}
+.tinrulera-theme .MenuButton .Button{background:linear-gradient(135deg,#503064,#79539b)!important}
+.tinrulera-theme .Submenu,.tinrulera-theme .Submenuitem{background:var(--tr-panel)!important}
+.tinrulera-theme .Submenuitem:hover{background:var(--tr-alt)!important}
+.tinrulera-theme .SubmenuitemLabel{border-color:#604b70;color:var(--tr-text)!important;padding-top:5px;padding-bottom:5px}
+.tinrulera-theme .Submenuitem:hover .SubmenuitemLabel{color:var(--tr-gold)!important}
+.tinrulera-theme :is(#LoginButtonContainer,.Loginstatus,.SmallBoxButtonContainer){background-color:var(--tr-panel)!important;background-image:none!important}
+.tinrulera-theme :is(.MediumButtonBackground,#LoginButton){background:linear-gradient(#79539b,#45245e)!important;border-radius:4px;box-shadow:inset 0 0 0 1px var(--tr-border)}
+.tinrulera-theme :is(.MediumButtonOver,#LoginButtonOver){background:linear-gradient(#946bb3,#593579)!important}
+.tinrulera-theme .TableContentContainer,.tinrulera-theme #statusbar{background:var(--tr-panel)!important;border-color:var(--tr-border);box-shadow:none}
+.tinrulera-theme .TableContainer .CaptionContainer .Text{color:var(--tr-gold);font-family:Georgia,serif}
+.tinrulera-theme .BoxContent :is(.Odd,.Even,.TableContent tr[bgcolor],tr[bgcolor="#F1E0C6" i],tr[bgcolor="#D4C0A1" i],tr[bgcolor="#D5C0A1" i]){background:var(--tr-panel)!important}
+.tinrulera-theme .BoxContent :is(.Even,.TableContent tr:nth-child(even)){background-color:var(--tr-alt)!important}
+.tinrulera-theme .TableContainer .TableContent td{border-color:#604b70!important}
+.tinrulera-theme .BoxContent :is(input:not([type]),input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],select,textarea){background:#120e19;color:var(--tr-text);border:1px solid #82653d;border-radius:4px;padding:5px;max-width:100%}
+.tinrulera-theme .BoxContent :is(button:not([class]),input[type=submit],input[type=button],.btn-primary){background:linear-gradient(#79539b,#45245e);color:white;border:1px solid var(--tr-border);border-radius:4px;padding:7px 12px}
+.tinrulera-theme :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--tr-gold);outline-offset:2px}
+.tinrulera-theme #Footer{background:#120e19;color:var(--tr-muted);border:1px solid #82653d;border-radius:5px;padding:14px;box-sizing:border-box}
+.tinrulera-theme #HelperDivContainer{background:var(--tr-panel)!important;color:var(--tr-text);border-color:var(--tr-border)}
+@media(max-width:850px){.tinrulera-theme #Bodycontainer{min-width:0;width:100%;display:block}.tinrulera-theme #ContentRow{display:flex;flex-wrap:wrap;gap:12px;padding:8px}.tinrulera-theme #MenuColumn,.tinrulera-theme #ThemeboxesColumn,.tinrulera-theme #ContentColumn{position:relative;inset:auto;margin:0;float:none}.tinrulera-theme #ContentColumn{flex:1 1 100%;min-width:0;order:1}.tinrulera-theme #MenuColumn,.tinrulera-theme #ThemeboxesColumn{flex:1 1 180px;order:2}.tinrulera-theme .Content .BoxContent{padding:12px}.tinrulera-theme .BoxContent img{max-width:100%;height:auto}.tr-masthead{margin:8px}}
