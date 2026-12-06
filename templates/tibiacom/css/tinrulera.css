@@ -68,3 +68,16 @@ body.tinrulera-theme{--tr-bg:#1b1721;--tr-panel:#241e2c;--tr-alt:#30263b;--tr-go
 .tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#fff2db" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#f1e0c6" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#d4c0a1" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#d5c0a1" i]{background:var(--tr-panel)!important}
 @media(max-width:1000px){.tinrulera-theme #ContentRow{grid-template-columns:180px minmax(0,1fr)}.tinrulera-theme #ThemeboxesColumn{grid-column:1/-1}.tinrulera-theme .tr-boosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 @media(max-width:650px){.tinrulera-theme #Bodycontainer{width:calc(100% - 16px);padding:8px 0}.tinrulera-theme #ContentRow{grid-template-columns:minmax(0,1fr)}.tinrulera-theme #MenuColumn{order:0}.tinrulera-theme #ContentColumn{order:1}.tinrulera-theme #ThemeboxesColumn{order:2}.tinrulera-theme .tr-boosts{grid-template-columns:1fr}.tinrulera-theme .tr-masthead a{letter-spacing:2px}}
+
+/* Forest palette: purple remains the accent for primary actions. */
+body.tinrulera-theme.tr-forest{--tr-bg:#142019;--tr-panel:#1c2b21;--tr-alt:#293b2d;--tr-gold:#e0c58c;--tr-border:#9b8052;--tr-gradient:linear-gradient(120deg,#1a3022,#304832);background-color:#d0d9c8}
+.tr-forest .tr-masthead{background:rgba(20,32,25,.92)}
+.tinrulera-theme.tr-forest .Content .BoxContent{background:var(--tr-bg)!important}
+.tr-forest .MenuButton .Button{background:linear-gradient(120deg,#304832,#425a3d)!important}
+.tr-forest .SubmenuitemLabel,.tr-forest .TableContainer .TableContent td{border-color:#405442!important}
+.tr-forest .BoxContent :is(input:not([type]),input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],select,textarea){background:#101a13}
+.tr-forest #Footer{background:#101a13}
+.tr-server-info dl{margin:0;text-align:left;font:13px/1.5 Arial,sans-serif}
+.tr-server-info dl div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #9b805244}
+.tr-server-info dt{font-weight:normal;color:var(--tr-text)}
+.tr-server-info dd{margin:0;text-align:right;color:var(--tr-gold);overflow-wrap:anywhere}
