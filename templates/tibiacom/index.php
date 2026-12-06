@@ -268,7 +268,7 @@ function getTotalPlayersOnline()
     <link href="<?= $template_path; ?>/css/tinrulera.css" rel="stylesheet" type="text/css"/>
     <?= template_place_holder('head_end'); ?>
 </head>
-<body class="tinrulera-theme" onBeforeUnLoad="SaveMenu();" onUnload="SaveMenu();" style="background-image:url(<?= $template_path ?><?= getImageMenuRandom('bgs') ?>);
+<body class="tinrulera-theme <?= ($config['theme_palette'] ?? 'forest') === 'forest' ? 'tr-forest' : 'tr-purple'; ?>" onBeforeUnLoad="SaveMenu();" onUnload="SaveMenu();" style="background-image:url(<?= $template_path ?><?= getImageMenuRandom('bgs') ?>);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -332,7 +332,7 @@ function getTotalPlayersOnline()
 <div id="top"></div>
 <div id="ArtworkHelper">
     <div id="Bodycontainer">
-        <header class="tr-masthead"><a href="<?= getLink('news'); ?>">TINRULERA</a><p>Your adventure begins here.</p></header>
+        <header class="tr-masthead"><a href="<?= getLink('news'); ?>"><?= htmlspecialchars((string)($config['theme_title'] ?? 'TinRulera'), ENT_QUOTES, 'UTF-8'); ?></a><p><?= htmlspecialchars((string)($config['theme_tagline'] ?? 'Your adventure begins here.'), ENT_QUOTES, 'UTF-8'); ?></p></header>
         <div id="ContentRow">
             <div id="MenuColumn">
                 <section class="tr-side-panel">
@@ -689,7 +689,22 @@ function getTotalPlayersOnline()
                     <?php endif; ?>
 
                     <p><?= htmlspecialchars(ucwords(strtolower((string)$bossname)), ENT_QUOTES, 'UTF-8'); ?></p></section>
-                    <section class="tr-side-panel"><h2>Server Status</h2><p><?= htmlspecialchars(getTotalPlayersOnline(), ENT_QUOTES, 'UTF-8'); ?></p></section>
+                    <?php if (!empty($config['theme_server_info']) || !isset($config['theme_server_info'])): ?>
+                    <section class="tr-side-panel tr-server-info">
+                        <h2><?= htmlspecialchars((string)($config['theme_server_info_title'] ?? 'Server Info'), ENT_QUOTES, 'UTF-8'); ?></h2>
+                        <dl>
+                        <?php foreach (['theme_client_version' => 'Client Version', 'theme_server_type' => 'Server Type', 'theme_experience_rate' => 'Experience Rate', 'theme_skill_rate' => 'Skill Rate', 'theme_magic_rate' => 'Magic Rate', 'theme_loot_rate' => 'Loot Rate'] as $key => $label): ?>
+                            <?php if (isset($config[$key]) && trim((string)$config[$key]) !== ''): ?>
+                            <div><dt><?= $label; ?></dt><dd><?= htmlspecialchars((string)$config[$key], ENT_QUOTES, 'UTF-8'); ?></dd></div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                        <div><dt>World Status</dt><dd><?= htmlspecialchars(getTotalPlayersOnline(), ENT_QUOTES, 'UTF-8'); ?></dd></div>
+                        </dl>
+                        <?php if (!empty($config['theme_server_info_link']) && preg_match('~^(https?://|/(?!/)|\\?)~i', $config['theme_server_info_link'])): ?>
+                        <a class="tr-side-link" href="<?= htmlspecialchars($config['theme_server_info_link'], ENT_QUOTES, 'UTF-8'); ?>">More Information</a>
+                        <?php endif; ?>
+                    </section>
+                    <?php endif; ?>
                 </div>
 
                 <div id="Themeboxes">
