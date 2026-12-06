@@ -37,3 +37,34 @@ body.tinrulera-theme{background-color:var(--tr-bg);color:var(--tr-text);font-fam
 .tinrulera-theme #Footer{background:#120e19;color:var(--tr-muted);border:1px solid #82653d;border-radius:5px;padding:14px;box-sizing:border-box}
 .tinrulera-theme #HelperDivContainer{background:var(--tr-panel)!important;color:var(--tr-text);border-color:var(--tr-border)}
 @media(max-width:850px){.tinrulera-theme #Bodycontainer{min-width:0;width:100%;display:block}.tinrulera-theme #ContentRow{display:flex;flex-wrap:wrap;gap:12px;padding:8px}.tinrulera-theme #MenuColumn,.tinrulera-theme #ThemeboxesColumn,.tinrulera-theme #ContentColumn{position:relative;inset:auto;margin:0;float:none}.tinrulera-theme #ContentColumn{flex:1 1 100%;min-width:0;order:1}.tinrulera-theme #MenuColumn,.tinrulera-theme #ThemeboxesColumn{flex:1 1 180px;order:2}.tinrulera-theme .Content .BoxContent{padding:12px}.tinrulera-theme .BoxContent img{max-width:100%;height:auto}.tr-masthead{margin:8px}}
+
+/* Refined layout: retain the configured artwork, remove legacy chrome. */
+body.tinrulera-theme{--tr-bg:#1b1721;--tr-panel:#241e2c;--tr-alt:#30263b;--tr-gold:#e0c58c;--tr-border:#9b8052;--tr-gradient:linear-gradient(120deg,#30233e,#3e2b4d);background-blend-mode:multiply;background-color:#b4aab9;margin:0}
+.tinrulera-theme #ArtworkHelper{min-width:0;height:auto}
+.tinrulera-theme #Bodycontainer{display:block;min-width:0;width:calc(100% - 32px);max-width:1440px;height:auto;padding:20px 0}
+.tinrulera-theme .tr-masthead{margin:0 0 18px;padding:24px;background:#20182ceF;box-shadow:none;border-radius:5px}
+.tinrulera-theme #ContentRow{display:grid;grid-template-columns:210px minmax(0,1fr) 220px;align-items:start;gap:16px;top:auto;padding:0}
+.tinrulera-theme :is(#MenuColumn,#ContentColumn,#ThemeboxesColumn){position:relative;inset:auto;margin:0;width:auto;min-width:0;float:none;order:initial}
+.tinrulera-theme .Content .Box{margin:0 0 16px;box-shadow:none;border-radius:5px;overflow:hidden}
+.tinrulera-theme .Content .BoxContent{background:#1b1721!important}
+.tinrulera-theme .tr-side-panel{background:var(--tr-bg);border:1px solid var(--tr-border);border-radius:5px;margin:0 0 14px;padding:14px;color:var(--tr-text);text-align:center}
+.tinrulera-theme .tr-side-panel h2{font:bold 17px Georgia,serif;color:var(--tr-gold);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #5b4b39}
+.tinrulera-theme .tr-side-panel p{margin:8px 0 0;font:14px Georgia,serif}
+.tinrulera-theme .tr-action{display:block;background:linear-gradient(#58416d,#392849);border:1px solid var(--tr-border);border-radius:4px;padding:12px 8px;text-align:center;color:#f5e9d2!important;text-decoration:none;font:bold 15px Georgia,serif}
+.tinrulera-theme .tr-action:hover{background:#654b7b}
+.tinrulera-theme .tr-side-link{display:block;color:var(--tr-gold);padding:7px 0;text-decoration:none;font:14px Georgia,serif}
+.tinrulera-theme .tr-download{margin-bottom:14px}
+.tinrulera-theme #Menu{position:relative;width:auto;margin:0;padding:6px;box-shadow:none}
+.tinrulera-theme #Menu :is(#MenuTop,#MenuBottom,.LeftChain,.RightChain,.Lights){display:none}
+.tinrulera-theme .MenuButton{width:100%;height:40px;margin-bottom:4px}
+.tinrulera-theme .MenuButton .Button{width:100%;height:40px}
+.tinrulera-theme .MenuButton .tr-menu-label{background:none!important;position:absolute;left:40px;top:10px;width:auto;height:auto;color:var(--tr-gold);font:bold 15px Georgia,serif}
+.tinrulera-theme .MenuButton .Extend{left:auto;right:8px}
+.tinrulera-theme .SubmenuitemLabel{padding-left:16px}
+.tinrulera-theme #RightArtwork.tr-boosts{position:static;width:auto;text-align:center;z-index:auto}
+.tinrulera-theme #RightArtwork :is(#Creature,#Boss){position:static;width:64px;height:64px;image-rendering:pixelated}
+.tinrulera-theme #Themeboxes{position:static;margin:0 auto;width:180px;max-width:100%}
+.tinrulera-theme .Content .BoxContent :is(.ff_info,.ff_infotext,.ff_smallinfo,.ff_large,.ff_pagetext,.ff_pagetextgrey){color:var(--tr-text)}
+.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#fff2db" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#f1e0c6" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#d4c0a1" i],.tinrulera-theme .BoxContent :is(tr,td,th)[bgcolor="#d5c0a1" i]{background:var(--tr-panel)!important}
+@media(max-width:1000px){.tinrulera-theme #ContentRow{grid-template-columns:180px minmax(0,1fr)}.tinrulera-theme #ThemeboxesColumn{grid-column:1/-1}.tinrulera-theme .tr-boosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(max-width:650px){.tinrulera-theme #Bodycontainer{width:calc(100% - 16px);padding:8px 0}.tinrulera-theme #ContentRow{grid-template-columns:minmax(0,1fr)}.tinrulera-theme #MenuColumn{order:0}.tinrulera-theme #ContentColumn{order:1}.tinrulera-theme #ThemeboxesColumn{order:2}.tinrulera-theme .tr-boosts{grid-template-columns:1fr}.tinrulera-theme .tr-masthead a{letter-spacing:2px}}
