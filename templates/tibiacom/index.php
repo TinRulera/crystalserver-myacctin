@@ -139,9 +139,11 @@ function getTotalPlayersOnline()
 
         // load the menu and set the active submenu item by using the variable 'activeSubmenuItem'
         function LoadMenu() {
-            document.getElementById("submenu_" + activeSubmenuItem).style.color = "white";
-            document.getElementById("ActiveSubmenuItemIcon_" + activeSubmenuItem).style.visibility = "visible";
-            menus = localStorage.getItem('menus');
+            var activeItem = document.getElementById("submenu_" + activeSubmenuItem);
+            if (activeItem) activeItem.style.color = "white";
+            var activeIcon = document.getElementById("ActiveSubmenuItemIcon_" + activeSubmenuItem);
+            if (activeIcon) activeIcon.style.visibility = "visible";
+            menus = localStorage.getItem('menus') || '';
             if (menus.lastIndexOf("&") === -1) {
                 menus = "news=1&account=0&community=0&library=0&forum=0<?php if ($config['gifts_system']) echo '&shops=0'; ?>&charactertrade=0&";
             }
@@ -261,9 +263,11 @@ function getTotalPlayersOnline()
             }
         }
     </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="<?= $template_path; ?>/css/tinrulera.css" rel="stylesheet" type="text/css"/>
     <?= template_place_holder('head_end'); ?>
 </head>
-<body onBeforeUnLoad="SaveMenu();" onUnload="SaveMenu();" style="background-image:url(<?= $template_path ?><?= getImageMenuRandom('bgs') ?>);
+<body class="tinrulera-theme" onBeforeUnLoad="SaveMenu();" onUnload="SaveMenu();" style="background-image:url(<?= $template_path ?><?= getImageMenuRandom('bgs') ?>);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -327,6 +331,7 @@ function getTotalPlayersOnline()
 <div id="top"></div>
 <div id="ArtworkHelper">
     <div id="Bodycontainer">
+        <header class="tr-masthead"><a href="<?= getLink('news'); ?>">TINRULERA</a><p>Your adventure begins here.</p></header>
         <div id="ContentRow">
             <div id="MenuColumn">
                 <div id="LeftArtwork">
@@ -676,7 +681,7 @@ function getTotalPlayersOnline()
                             if (!file_exists($headline))
                                 $headline = $template_path . '/headline.php?t=' . ucfirst($title);
                             ?>
-                            <img class="Title" src="<?= $headline; ?>" alt="Contentbox headline"/>
+                            <h1 class="tr-page-title"><?= htmlspecialchars(ucfirst((string)$title), ENT_QUOTES, 'UTF-8'); ?></h1>
                             <div class="Border_2">
                                 <div class="Border_3">
                                     <?php $hooks->trigger(HOOK_TIBIACOM_BORDER_3); ?>
